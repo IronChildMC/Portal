@@ -1,0 +1,11 @@
+{
+  "name": "umbral",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "UMBRAL: juego de puzles en primera persona con portales (Three.js) para GitHub Pages.",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node tests/unit.mjs && node --import ./tests/playthrough/register.mjs tests/playthrough/run.mjs"
+  }
+}
