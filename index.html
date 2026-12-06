@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UMBRAL · Cámaras de prueba</title>
+  <meta name="description" content="Juego de puzles en primera persona con portales. Hecho con Three.js, se juega en el navegador.">
+  <meta name="theme-color" content="#0b0f14">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <canvas id="view"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="levelname"></div>
+    <svg id="crosshair" viewBox="-20 -20 40 40" aria-hidden="true">
+      <path id="ch-blue" d="M -5 -11 A 12 12 0 0 0 -5 11" />
+      <path id="ch-orange" d="M 5 -11 A 12 12 0 0 1 5 11" />
+      <circle id="ch-dot" r="1.4" />
+    </svg>
+    <div id="prompt"></div>
+    <div id="subtitle"></div>
+    <div id="keys">E coger/soltar · R reiniciar · Esc pausa</div>
+  </div>
+
+  <div id="fade"></div>
+
+  <main id="menu" class="overlay">
+    <div class="panel">
+      <div class="logo">
+        <span class="ring blue"></span><span class="ring orange"></span>
+        <h1>UMBRAL</h1>
+      </div>
+      <p class="tagline">Cámaras de prueba · puzles con portales</p>
+
+      <div id="nogl" class="warn hidden">Tu navegador no admite WebGL 2, necesario para jugar.</div>
+
+      <button id="play" class="primary">Jugar</button>
+
+      <h2>Cámaras</h2>
+      <div id="levels"></div>
+
+      <h2>Controles</h2>
+      <ul class="controls">
+        <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> moverse</li>
+        <li><kbd>Espacio</kbd> saltar</li>
+        <li><kbd>Clic izq.</kbd> portal azul</li>
+        <li><kbd>Clic der.</kbd> portal naranja</li>
+        <li><kbd>E</kbd> coger / soltar cubo</li>
+        <li><kbd>R</kbd> reiniciar cámara</li>
+      </ul>
+      <p class="note">Los portales solo se abren sobre superficies <b>blancas</b>.</p>
+
+      <h2>Ajustes</h2>
+      <div class="settings">
+        <label>Sensibilidad <input id="set-sens" type="range" min="0.4" max="2.5" step="0.05" value="1"></label>
+        <label>Campo de visión <input id="set-fov" type="range" min="60" max="100" step="1" value="78"></label>
+        <label>Volumen <input id="set-vol" type="range" min="0" max="1" step="0.05" value="0.6"></label>
+        <label>Calidad de portales
+          <select id="set-q">
+            <option value="low">Baja</option>
+            <option value="mid" selected>Media</option>
+            <option value="high">Alta</option>
+          </select>
+        </label>
+      </div>
+      <p class="note small">Diseñado para teclado y ratón en ordenador.</p>
+    </div>
+  </main>
+
+  <main id="end" class="overlay hidden">
+    <div class="panel">
+      <h1>Prueba completada</h1>
+      <p class="tagline" id="end-stats"></p>
+      <p class="note">Su puntuación ha sido archivada en un lugar que preferimos no revelar. Gracias por su colaboración.</p>
+      <button id="again" class="primary">Volver al menú</button>
+    </div>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
